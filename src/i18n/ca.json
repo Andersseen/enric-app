@@ -137,15 +137,17 @@
     "flightMethod": { "falcon": "Falcó", "harris": "Harris" },
     "weather": {
       "clear": "Serè",
-      "clearWind": "Serè/vent",
+      "clearWind": "Serè / vent",
       "sunnySpells": "Clarianes",
-      "sunnySpellsWind": "Clarianes/vent",
+      "sunnySpellsWind": "Clarianes / vent",
       "cloudy": "Ennuvolat",
-      "cloudyWind": "Ennuvolat/vent",
+      "cloudyWind": "Ennuvolat / vent",
+      "fog": "Boira",
+      "fogWind": "Boira / vent",
       "showery": "Plujós",
-      "showeryWind": "Plujós/vent",
+      "showeryWind": "Plujós / vent",
       "rain": "Pluja",
-      "rainWind": "Pluja/vent",
+      "rainWind": "Pluja / vent",
       "storm": "Tempesta"
     }
   },

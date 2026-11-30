@@ -1,6 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import * as ExcelJS from 'exceljs';
 import { saveAs } from 'file-saver';
+import { normalizeWeather } from '@data/weather';
 import {
   cellToText,
   fileTimestamp,
@@ -98,7 +99,7 @@ export class ExcelService {
         worksheet,
         [
           toDisplayDate(row.date),
-          row.weather || '',
+          normalizeWeather(row.weather),
           row.worker || '',
           row.time || '',
           row.zoneId || '',

@@ -1,7 +1,7 @@
 import { inject, Injectable, signal } from '@angular/core';
 import { FormBuilder } from '@angular/forms';
 import { RecordMeta, SessionData } from '@data/session';
-import { WEATHER_OPTIONS } from '@data/weather';
+import { WEATHER_OPTIONS, normalizeWeather } from '@data/weather';
 import { format } from 'date-fns';
 import { Preferences } from '@capacitor/preferences';
 
@@ -113,7 +113,8 @@ export default class Session {
     try {
       const stored = JSON.parse(value) as Partial<SessionData>;
       // Una climatología que ya no está en la lista se descarta para volver a elegirla
-      const weather = WEATHER_OPTIONS.includes(stored.weather ?? '') ? stored.weather! : '';
+      const storedWeather = normalizeWeather(stored.weather);
+      const weather = WEATHER_OPTIONS.includes(storedWeather) ? storedWeather : '';
       this.sessionForm.patchValue(
         { weather, worker: stored.worker ?? '' },
         { emitEvent: false },

@@ -65,7 +65,7 @@ import { i18n } from '@i18n/i18n';
     </ion-header>
 
     <ion-content class="ion-padding">
-      <div class="flex flex-col gap-4 h-full">
+      <div class="flex flex-col gap-4 min-h-full">
         <!-- Control Bar -->
         <div
           class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 bg-surface p-4 rounded-lg shadow-sm border border-border"
