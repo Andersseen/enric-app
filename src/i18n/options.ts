@@ -1,3 +1,4 @@
+import { normalizeWeather } from '@data/weather';
 import type { MessageKey } from './i18n';
 
 /**
@@ -45,15 +46,17 @@ export const OPTION_KEYS = {
   flightMethod: { Halcón: 'falcon', Harris: 'harris' },
   weather: {
     Despejado: 'clear',
-    'Despejado/viento': 'clearWind',
+    'Despejado / viento': 'clearWind',
     Claros: 'sunnySpells',
-    'Claros/viento': 'sunnySpellsWind',
+    'Claros / viento': 'sunnySpellsWind',
     Nublado: 'cloudy',
-    'Nublado/viento': 'cloudyWind',
+    'Nublado / viento': 'cloudyWind',
+    Niebla: 'fog',
+    'Niebla / viento': 'fogWind',
     Lluvioso: 'showery',
-    'Lluvioso/viento': 'showeryWind',
+    'Lluvioso / viento': 'showeryWind',
     Lluvia: 'rain',
-    'Lluvia/viento': 'rainWind',
+    'Lluvia / viento': 'rainWind',
     Tormenta: 'storm',
   },
 } as const satisfies Record<string, Record<string, string>>;
@@ -65,7 +68,8 @@ export type OptionGroup = keyof typeof OPTION_KEYS;
  * o `null` si el valor no es una opción conocida (p. ej. un nombre propio).
  */
 export function optionKey(group: OptionGroup, value: unknown): MessageKey | null {
-  const id = (OPTION_KEYS[group] as Record<string, string>)[String(value)];
+  const raw = group === 'weather' ? normalizeWeather(String(value)) : String(value);
+  const id = (OPTION_KEYS[group] as Record<string, string>)[raw];
   return id ? (`options.${group}.${id}` as MessageKey) : null;
 }
 

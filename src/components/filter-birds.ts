@@ -67,7 +67,7 @@ import { i18n } from '@i18n/i18n';
     </div>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'block h-full w-full font-sans antialiased' },
+  host: { class: 'block min-h-full w-full font-sans antialiased' },
 })
 export default class FilterBirds {
   protected t = injectT(i18n);

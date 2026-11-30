@@ -23,3 +23,15 @@ body {
   margin: 0;
   font-family: Roboto, 'Helvetica Neue', sans-serif;
 }
+
+/*
+ * Android 15+ dibuja la app de borde a borde: la barra de navegación del sistema
+ * queda encima del contenido. Reservamos ese hueco al final de cada pantalla
+ * para que el último botón sea siempre pulsable.
+ * --ion-safe-area-bottom ya combina el valor que inyecta Capacitor y env().
+ */
+ion-content::part(scroll) {
+  padding-bottom: calc(
+    var(--padding-bottom, 0px) + var(--offset-bottom, 0px) + var(--ion-safe-area-bottom, 0px)
+  );
+}

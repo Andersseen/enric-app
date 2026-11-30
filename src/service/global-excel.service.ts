@@ -1,6 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import * as ExcelJS from 'exceljs';
 import { saveAs } from 'file-saver';
+import { normalizeWeather } from '@data/weather';
 import { ReportsStorageService } from './reports-storage.service';
 import {
   cellToText,
@@ -322,7 +323,7 @@ export class GlobalExcelService {
   mapGlobalRowsToActuacionesRows(data: GlobalReportRow[]): string[][] {
     return data.map((row) => [
       toDisplayDate(row.date),
-      row.weather || '',
+      normalizeWeather(row.weather),
       row.worker || '',
       row.time || '',
       row.zoneId || '',

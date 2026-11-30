@@ -30,31 +30,35 @@ import ActionsStore from '@service/actions-store';
     <section id="page" class="ion-page flex flex-col gap-4">
       <ion-header class="shadow-sm">
         <ion-toolbar class="flex py-3 min-h-20 --background: transperent">
-          @if (currentStateStep().prev) {
-            <ion-buttons slot="start" class="cursor-pointer ml-2">
-              <ion-button
-                (click)="goBack()"
-                shape="round"
-                class="w-16 h-16 bg-surface-variant/50 rounded-full"
-                size="large"
-              >
-                <ion-icon slot="icon-only" name="caret-back" class="text-3xl"></ion-icon>
-              </ion-button>
-            </ion-buttons>
-          }
+          <!-- Las dos flechas ocupan siempre su sitio (se ocultan, no se quitan)
+               para que el título no salte de un paso a otro -->
+          <ion-buttons slot="start" class="cursor-pointer ml-2">
+            <ion-button
+              (click)="goBack()"
+              shape="round"
+              class="w-16 h-16 bg-surface-variant/50 rounded-full"
+              size="large"
+              [class.invisible]="!currentStateStep().prev"
+              [disabled]="!currentStateStep().prev"
+              [attr.aria-hidden]="!currentStateStep().prev"
+            >
+              <ion-icon slot="icon-only" name="caret-back" class="text-3xl"></ion-icon>
+            </ion-button>
+          </ion-buttons>
           <ion-title class="text-center text-2xl font-bold tracking-wide">{{ title() }}</ion-title>
-          @if (currentStateStep().next && canGoForward()) {
-            <ion-buttons slot="end" class="cursor-pointer mr-2">
-              <ion-button
-                (click)="goForward()"
-                shape="round"
-                size="large"
-                class="w-16 h-16 bg-surface-variant/50 rounded-full"
-              >
-                <ion-icon slot="icon-only" name="caret-forward" class="text-3xl"></ion-icon>
-              </ion-button>
-            </ion-buttons>
-          }
+          <ion-buttons slot="end" class="cursor-pointer mr-2">
+            <ion-button
+              (click)="goForward()"
+              shape="round"
+              size="large"
+              class="w-16 h-16 bg-surface-variant/50 rounded-full"
+              [class.invisible]="!showForward()"
+              [disabled]="!showForward()"
+              [attr.aria-hidden]="!showForward()"
+            >
+              <ion-icon slot="icon-only" name="caret-forward" class="text-3xl"></ion-icon>
+            </ion-button>
+          </ion-buttons>
         </ion-toolbar>
       </ion-header>
       <ion-content>
@@ -79,6 +83,8 @@ export default class StepPanel {
   title = input<string>();
 
   canGoForward = input<boolean>();
+
+  showForward = computed(() => !!this.currentStateStep().next && !!this.canGoForward());
 
   basePath = input<string>('/home/action');
 
